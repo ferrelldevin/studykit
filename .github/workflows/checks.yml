@@ -7,7 +7,7 @@ on:
     - cron: '0 12 * * 1'
 jobs:
   pages:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,7 +17,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run check
   kanji:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,7 +30,7 @@ jobs:
           unzip -q "$RUNNER_TEMP/kanjivg.zip" -d "$RUNNER_TEMP/kanjivg"
       - run: node checks/kanji-diff.mjs "$RUNNER_TEMP/kanjidic2.xml" "$RUNNER_TEMP/kanjivg/kanji"
   links:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       # Pages serves the repo under /studykit/, so give root-relative links that root.
